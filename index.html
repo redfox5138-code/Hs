@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SAMREEN — ÉTERNITÉ</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --gold: #d4af37;
+    --soft-gold: #f5e6b8;
+    --black: #050505;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(circle at top, #111, var(--black) 70%);
+    color: var(--gold);
+    font-family: 'Inter', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Canvas */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+/* Center */
+.center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+/* Intro */
+.intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    letter-spacing: 6px;
+    color: var(--soft-gold);
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+}
+
+.intro h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    margin-top: 20px;
+    letter-spacing: 8px;
+    opacity: 0;
+    animation: fadeIn 2s forwards 1.2s;
+}
+
+button {
+    margin-top: 60px;
+    padding: 14px 50px;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    letter-spacing: 4px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+button:hover {
+    background: var(--gold);
+    color: #000;
+}
+
+/* Reveal */
+.reveal {
+    display: none;
+}
+
+.reveal h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    letter-spacing: 10px;
+    animation: glow 4s infinite alternate;
+}
+
+.reveal p {
+    margin-top: 25px;
+    color: #aaa;
+    letter-spacing: 3px;
+    font-size: 14px;
+}
+
+/* Final */
+.final {
+    display: none;
+}
+
+.final p {
+    font-size: 16px;
+    letter-spacing: 4px;
+    color: var(--soft-gold);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 15px var(--gold); }
+    to { text-shadow: 0 0 40px #ffd700; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="lux"></canvas>
+
+<div class="center intro" id="intro">
+    <h1>AN EXCLUSIVE SIGNATURE EXPERIENCE</h1>
+    <h2>ÉTERNITÉ</h2>
+    <button onclick="begin()">BEGIN</button>
+</div>
+
+<div class="center reveal" id="reveal">
+    <h3>SAMREEN</h3>
+    <p>Grace • Presence • Distinction</p>
+</div>
+
+<div class="center final" id="final">
+    <p>CRAFTED WITH INTENTION<br>RESERVED FOR SAMREEN</p>
+</div>
+
+<script>
+/* Canvas particles */
+const canvas = document.getElementById("lux");
+const ctx = canvas.getContext("2d");
+
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+let particles = [];
+
+for (let i = 0; i < 160; i++) {
+    particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.8 + 0.3,
+        dx: (Math.random() - 0.5) * 0.25,
+        dy: (Math.random() - 0.5) * 0.25
+    });
+}
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "#d4af37";
+        ctx.fill();
+
+        p.x += p.dx;
+        p.y += p.dy;
+
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+    });
+    requestAnimationFrame(animate);
+}
+animate();
+
+/* Transitions */
+function begin() {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("reveal").style.display = "block";
+
+    setTimeout(() => {
+        document.getElementById("reveal").style.display = "none";
+        document.getElementById("final").style.display = "block";
+    }, 5500);
+}
+</script>
+
+</body>
+</html>
